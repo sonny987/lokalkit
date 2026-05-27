@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LokalKit — Alt hvad din café behøver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --espresso: #1C1008;
+    --roast: #3D200A;
+    --caramel: #7B4F2E;
+    --latte: #B5845A;
+    --cream: #F7F2EA;
+    --paper: #FDF9F3;
+    --fog: #EDE6D9;
+    --ink: #1C1008;
+    --muted: #7A6654;
+    --light: #C4B09A;
+    --white: #FFFFFF;
+    --green: #2C5F2E;
+    --green-light: #EAF3DE;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 5vw;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(253,249,243,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(123,79,46,0.1);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--espresso); text-decoration: none;
+  }
+  .nav-logo-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--caramel);
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px; font-weight: 400;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--espresso) !important;
+    color: var(--cream) !important;
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--roast) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 5vw 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--caramel);
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--caramel);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700; line-height: 1.05;
+    color: var(--espresso);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--caramel);
+  }
+  .hero-sub {
+    font-size: 17px; font-weight: 300;
+    color: var(--muted); line-height: 1.75;
+    max-width: 480px; margin-bottom: 40px;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--espresso); color: var(--cream);
+    padding: 14px 28px; border-radius: 6px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--roast); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 14px; font-weight: 400;
+    text-decoration: none; border: 1px solid var(--light);
+    padding: 13px 24px; border-radius: 6px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--caramel); color: var(--ink); }
+  .hero-trust {
+    margin-top: 48px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px; color: var(--muted);
+  }
+  .trust-dots {
+    display: flex; gap: -4px;
+  }
+  .trust-dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; color: white;
+    margin-right: -8px;
+  }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    position: relative;
+  }
+  .hero-card-main {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid rgba(123,79,46,0.12);
+    padding: 28px;
+    box-shadow: 0 24px 64px rgba(28,16,8,0.08);
+  }
+  .hero-card-label {
+    font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
+    color: var(--light); margin-bottom: 16px;
+  }
+  .hero-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 700; color: var(--espresso);
+    margin-bottom: 4px;
+  }
+  .hero-card-sub {
+    font-size: 13px; color: var(--muted); margin-bottom: 20px;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-bottom: 20px;
+  }
+  .hero-stat {
+    background: var(--cream);
+    border-radius: 8px; padding: 12px;
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-size: 22px; font-weight: 600; color: var(--espresso);
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .hero-stat-lbl {
+    font-size: 10px; color: var(--muted); margin-top: 2px;
+    text-transform: uppercase; letter-spacing: 0.8px;
+  }
+  .hero-order-list { list-style: none; }
+  .hero-order-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--fog);
+    font-size: 14px;
+  }
+  .hero-order-item:last-child { border: none; }
+  .order-badge {
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 500;
+  }
+  .badge-new { background: #E6F1FB; color: #185FA5; }
+  .badge-ready { background: #EAF3DE; color: #3B6D11; }
+  .badge-done { background: var(--fog); color: var(--muted); }
+
+  .floating-card {
+    position: absolute;
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid rgba(123,79,46,0.1);
+    padding: 14px 18px;
+    box-shadow: 0 12px 40px rgba(28,16,8,0.1);
+    font-size: 13px;
+  }
+  .fc-stamps {
+    top: -28px; right: -20px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stamps-row {
+    display: flex; gap: 5px;
+  }
+  .stamp {
+    width: 20px; height: 20px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+  .stamp.filled { background: var(--caramel); color: white; }
+  .stamp.empty { background: var(--fog); color: var(--light); }
+  .fc-feedback {
+    bottom: -20px; left: -24px;
+  }
+  .stars { color: #EF9F27; font-size: 15px; letter-spacing: 1px; }
+
+  /* ── SOCIAL PROOF STRIP ── */
+  .strip {
+    background: var(--espresso);
+    padding: 16px 5vw;
+    overflow: hidden;
+  }
+  .strip-inner {
+    display: flex; gap: 48px; align-items: center;
+    white-space: nowrap;
+    font-size: 13px; color: rgba(247,242,234,0.5);
+    letter-spacing: 0.5px;
+  }
+  .strip-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--caramel); flex-shrink: 0;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 5vw; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--caramel); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 20px; height: 1px; background: var(--caramel);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700; line-height: 1.1;
+    color: var(--espresso); margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px; font-weight: 300;
+    color: var(--muted); line-height: 1.75;
+    max-width: 560px;
+  }
+
+  /* ── PROBLEM ── */
+  .problem { background: var(--fog); }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .problem-card {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 28px;
+    border: 1px solid rgba(123,79,46,0.08);
+  }
+  .problem-icon {
+    font-size: 28px; margin-bottom: 16px;
+  }
+  .problem-title {
+    font-size: 16px; font-weight: 600;
+    color: var(--espresso); margin-bottom: 8px;
+  }
+  .problem-text {
+    font-size: 14px; font-weight: 300;
+    color: var(--muted); line-height: 1.7;
+  }
+  .problem-strike {
+    text-decoration: line-through; color: var(--light);
+  }
+
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px; margin-top: 60px;
+  }
+  .product-card {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid rgba(123,79,46,0.1);
+    padding: 32px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .product-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--caramel);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .product-card:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(28,16,8,0.08); }
+  .product-card:hover::before { transform: scaleX(1); }
+  .product-card.featured {
+    grid-column: span 2;
+    background: var(--espresso);
+    color: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .product-card.featured::before { background: var(--latte); }
+  .product-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 700;
+    color: var(--fog); opacity: 0.3;
+    position: absolute; top: 20px; right: 24px;
+    line-height: 1;
+  }
+  .product-card.featured .product-num { color: rgba(247,242,234,0.1); }
+  .product-icon-wrap {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 20px;
+  }
+  .product-card.featured .product-icon-wrap { background: rgba(247,242,234,0.1); }
+  .product-name {
+    font-size: 18px; font-weight: 600;
+    color: var(--espresso); margin-bottom: 8px;
+  }
+  .product-card.featured .product-name { color: var(--cream); }
+  .product-desc {
+    font-size: 14px; font-weight: 300;
+    color: var(--muted); line-height: 1.7;
+  }
+  .product-card.featured .product-desc { color: rgba(247,242,234,0.6); }
+  .product-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 16px;
+    font-size: 12px; font-weight: 500; color: var(--caramel);
+    background: rgba(123,79,46,0.08);
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .product-card.featured .product-tag { background: rgba(247,242,234,0.1); color: var(--latte); }
+  .featured-preview {
+    background: rgba(247,242,234,0.06);
+    border-radius: 10px; padding: 20px;
+    border: 1px solid rgba(247,242,234,0.1);
+  }
+  .preview-label {
+    font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase;
+    color: rgba(247,242,234,0.35); margin-bottom: 12px;
+  }
+  .preview-menu-item {
+    display: flex; justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(247,242,234,0.08);
+    font-size: 13px; color: rgba(247,242,234,0.7);
+  }
+  .preview-menu-item:last-child { border: none; }
+  .preview-btn {
+    margin-top: 14px;
+    width: 100%; padding: 10px;
+    background: var(--caramel); color: white;
+    border: none; border-radius: 6px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+  }
+
+  /* ── WOLT COMPARISON ── */
+  .comparison { background: var(--espresso); color: var(--cream); }
+  .comparison .section-title { color: var(--cream); }
+  .comparison .section-sub { color: rgba(247,242,234,0.55); }
+  .comparison .section-eyebrow { color: var(--latte); }
+  .comparison .section-eyebrow::before { background: var(--latte); }
+  .comp-table {
+    margin-top: 60px;
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(247,242,234,0.08);
+  }
+  .comp-header {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    background: rgba(247,242,234,0.04);
+    padding: 16px 24px;
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    color: rgba(247,242,234,0.4);
+  }
+  .comp-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    padding: 18px 24px;
+    border-top: 1px solid rgba(247,242,234,0.06);
+    align-items: center;
+    transition: background 0.15s;
+  }
+  .comp-row:hover { background: rgba(247,242,234,0.02); }
+  .comp-feature { font-size: 14px; color: rgba(247,242,234,0.7); }
+  .comp-val {
+    font-size: 14px; font-weight: 500; text-align: center;
+  }
+  .comp-them { color: #E24B4A; }
+  .comp-us { color: #97C459; }
+  .comp-savings {
+    margin-top: 32px;
+    background: rgba(123,79,46,0.2);
+    border: 1px solid rgba(123,79,46,0.3);
+    border-radius: 12px; padding: 28px 32px;
+    display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+  }
+  .savings-title { font-size: 18px; font-weight: 600; color: var(--cream); margin-bottom: 6px; }
+  .savings-sub { font-size: 14px; color: rgba(247,242,234,0.55); font-weight: 300; line-height: 1.6; }
+  .savings-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 700; color: var(--latte);
+    text-align: right; line-height: 1;
+  }
+  .savings-num span { font-size: 20px; display: block; color: rgba(247,242,234,0.4); font-family: 'Outfit', sans-serif; font-weight: 300; }
+
+  /* ── PRICING ── */
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-top: 60px;
+  }
+  .price-card {
+    background: var(--white);
+    border-radius: 14px; padding: 32px;
+    border: 1px solid rgba(123,79,46,0.1);
+    position: relative;
+  }
+  .price-card.popular {
+    border: 2px solid var(--caramel);
+    transform: translateY(-8px);
+  }
+  .popular-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--caramel); color: white;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .price-name {
+    font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 700; color: var(--espresso);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .price-amount sup { font-size: 22px; vertical-align: super; }
+  .price-period { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+  .price-divider { height: 1px; background: var(--fog); margin-bottom: 24px; }
+  .price-features { list-style: none; margin-bottom: 32px; }
+  .price-features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; font-weight: 300; color: var(--muted);
+    padding: 7px 0;
+    border-bottom: 1px solid var(--fog);
+  }
+  .price-features li:last-child { border: none; }
+  .price-features li::before {
+    content: '✓'; color: var(--green);
+    font-weight: 600; flex-shrink: 0; font-size: 13px;
+    margin-top: 1px;
+  }
+  .price-features li.dim { color: var(--light); }
+  .price-features li.dim::before { content: '–'; color: var(--light); }
+  .price-cta {
+    display: block; width: 100%; text-align: center;
+    padding: 13px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: all 0.2s; cursor: pointer; border: none; font-family: 'Outfit', sans-serif;
+  }
+  .price-cta-ghost {
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--light);
+  }
+  .price-cta-ghost:hover { border-color: var(--caramel); color: var(--ink); }
+  .price-cta-solid {
+    background: var(--espresso); color: var(--cream);
+  }
+  .price-cta-solid:hover { background: var(--roast); }
+  .price-guarantee {
+    margin-top: 40px; text-align: center;
+    font-size: 13px; color: var(--muted);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--fog); }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 60px; position: relative;
+  }
+  .steps::before {
+    content: ''; position: absolute;
+    top: 28px; left: calc(12.5%); right: calc(12.5%);
+    height: 1px; background: var(--light); z-index: 0;
+  }
+  .step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--light);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700; color: var(--caramel);
+  }
+  .step-title { font-size: 15px; font-weight: 600; color: var(--espresso); margin-bottom: 8px; }
+  .step-text { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.65; }
+
+  /* ── FAQ ── */
+  .faq-list { margin-top: 48px; max-width: 720px; }
+  .faq-item {
+    border-bottom: 1px solid var(--fog);
+    padding: 20px 0; cursor: pointer;
+  }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; font-weight: 500; color: var(--espresso);
+  }
+  .faq-toggle {
+    font-size: 22px; color: var(--caramel);
+    transition: transform 0.2s; line-height: 1; flex-shrink: 0;
+  }
+  .faq-a {
+    display: none;
+    font-size: 14px; font-weight: 300;
+    color: var(--muted); line-height: 1.75;
+    padding-top: 12px;
+  }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+  /* ── CTA FOOTER ── */
+  .cta-footer {
+    background: var(--espresso); color: var(--cream);
+    text-align: center; padding: 120px 5vw;
+  }
+  .cta-footer .section-title { color: var(--cream); font-size: clamp(40px,5vw,72px); }
+  .cta-footer .section-sub { color: rgba(247,242,234,0.5); max-width: 480px; margin: 16px auto 40px; }
+  .cta-footer-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--roast); color: rgba(247,242,234,0.4);
+    padding: 40px 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; flex-wrap: wrap; gap: 16px;
+  }
+  footer a { color: rgba(247,242,234,0.4); text-decoration: none; }
+  footer a:hover { color: var(--latte); }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 700; color: var(--cream);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-visual { display: none; }
+    .products-grid { grid-template-columns: 1fr; }
+    .product-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .featured-preview { display: none; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.popular { transform: none; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .steps::before { display: none; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .comp-header, .comp-row { grid-template-columns: 1.5fr 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    LokalKit
+  </a>
+  <ul class="nav-links">
+    <li><a href="#produkter">Produkter</a></li>
+    <li><a href="#priser">Priser</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#priser" class="nav-cta">Start gratis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow fade-up">Lavet til selvstændige caféer</div>
+    <h1 class="fade-up delay-1">Alt din café behøver.<br><em>Ét simpelt abonnement.</em></h1>
+    <p class="hero-sub fade-up delay-2">Stempelkort, bordreservation, takeaway, feedback og dagsmenu på Instagram — uden de store platformes kommission og komplicerede systemer.</p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#priser" class="btn-primary">Prøv gratis i 14 dage →</a>
+      <a href="#produkter" class="btn-ghost">Se alle funktioner</a>
+    </div>
+    <div class="hero-trust fade-up delay-4">
+      <div class="trust-dots">
+        <div class="trust-dot" style="background:#7B4F2E;">C</div>
+        <div class="trust-dot" style="background:#2C5F2E;">M</div>
+        <div class="trust-dot" style="background:#185FA5;">A</div>
+      </div>
+      <span>Ingen binding · Opsig når som helst · Ingen kommission</span>
+    </div>
+  </div>
+  <div class="hero-visual fade-up delay-2">
+    <div class="hero-card-main">
+      <div class="hero-card-label">Dagens ordrer</div>
+      <div class="hero-card-name">Café Hygge</div>
+      <div class="hero-card-sub">Mandag 27. maj · 3 ordrer i dag</div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">847</div>
+          <div class="hero-stat-lbl">kr. omsætning</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">12</div>
+          <div class="hero-stat-lbl">stempler givet</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4.8</div>
+          <div class="hero-stat-lbl">gns. feedback</div>
+        </div>
+      </div>
+      <ul class="hero-order-list">
+        <li class="hero-order-item">
+          <span>#1042 · Anna H. · 2 pers.</span>
+          <span class="order-badge badge-new">Ny ordre</span>
+        </li>
+        <li class="hero-order-item">
+          <span>#1041 · Laksesandwich × 2</span>
+          <span class="order-badge badge-ready">Klar</span>
+        </li>
+        <li class="hero-order-item">
+          <span>#1040 · Bord 14:30 · Lars M.</span>
+          <span class="order-badge badge-done">Afhentet</span>
+        </li>
+      </ul>
+    </div>
+    <div class="floating-card fc-stamps">
+      <div style="font-size:11px;color:#7A6654;margin-bottom:6px;letter-spacing:0.5px;">Stempelkort · Mette</div>
+      <div class="stamps-row">
+        <div class="stamp filled">✓</div><div class="stamp filled">✓</div><div class="stamp filled">✓</div>
+        <div class="stamp filled">✓</div><div class="stamp filled">✓</div>
+      </div>
+      <div class="stamps-row" style="margin-top:5px;">
+        <div class="stamp filled">✓</div><div class="stamp filled">✓</div><div class="stamp filled">✓</div>
+        <div class="stamp empty">9</div>
+      </div>
+      <div style="font-size:11px;color:#7B4F2E;margin-top:8px;font-weight:500;">1 stempel til gratis kaffe 🎉</div>
+    </div>
+    <div class="floating-card fc-feedback">
+      <div style="font-size:11px;color:#7A6654;margin-bottom:4px;">Anonym feedback</div>
+      <div class="stars">★★★★★</div>
+      <div style="font-size:12px;color:#3D200A;margin-top:4px;">"Verdens bedste croissant"</div>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>Ingen kommission</span>
+    <div class="strip-dot"></div>
+    <span>Fast månedspris</span>
+    <div class="strip-dot"></div>
+    <span>Ingen app-download for kunder</span>
+    <div class="strip-dot"></div>
+    <span>Klar på 10 minutter</span>
+    <div class="strip-dot"></div>
+    <span>GDPR-sikker</span>
+    <div class="strip-dot"></div>
+    <span>Dansk support</span>
+    <div class="strip-dot"></div>
+    <span>Ingen binding</span>
+    <div class="strip-dot"></div>
+    <span>Bygget af folk med erfaring fra servicesektoren</span>
+    <div class="strip-dot"></div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="produkter">
+  <div class="section-inner">
+    <div class="section-eyebrow">Problemet</div>
+    <h2 class="section-title">De store platforme er<br>ikke bygget til dig</h2>
+    <p class="section-sub">Wolt tager 28% af din omsætning. The Fork koster 1.500 kr./md. og en krone per kuvert. Og papirstempelkort mister kunderne.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">📦</div>
+        <div class="problem-title">Wolt & Just Eat</div>
+        <p class="problem-text">En ordre på <strong>150 kr.</strong> koster dig <strong class="problem-strike">42 kr. i kommission</strong>. Hvert eneste gang. Du finansierer deres investorer.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📅</div>
+        <div class="problem-title">The Fork / Formucare</div>
+        <p class="problem-text">Fast abonnement <strong class="problem-strike">op til 1.500 kr./md.</strong> plus betaling per kuvert. For 8 borde er det urimeligt.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📄</div>
+        <div class="problem-title">Papir og telefoner</div>
+        <p class="problem-text">Stempelkort går tabt. Madbestilling sker over telefon. Feedback fås aldrig. Du ved ikke hvad der virker.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section style="background:var(--paper);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Løsningen</div>
+    <h2 class="section-title">5 produkter.<br>Ét abonnement.</h2>
+    <p class="section-sub">Alt samlet ét sted — og kunder behøver aldrig downloade en app.</p>
+    <div class="products-grid">
+      <div class="product-card featured">
+        <div>
+          <div class="product-num">02</div>
+          <div class="product-icon-wrap">☕</div>
+          <div class="product-name">Dagsmenu → Instagram</div>
+          <p class="product-desc">Tast dagens retter ind. LokalKit genererer automatisk et flot billede og en salgstekst og poster det direkte til Instagram og Facebook. Klar på 30 sekunder.</p>
+          <span class="product-tag">✦ AI-powered</span>
+        </div>
+        <div class="featured-preview">
+          <div class="preview-label">Dagens menu · Café Hygge</div>
+          <div class="preview-menu-item"><span>Avocadotoast</span><span>79 kr.</span></div>
+          <div class="preview-menu-item"><span>Laksesandwich</span><span>89 kr.</span></div>
+          <div class="preview-menu-item"><span>Tomatsoup</span><span>69 kr.</span></div>
+          <div class="preview-menu-item"><span>Flat white</span><span>45 kr.</span></div>
+          <button class="preview-btn">Generer Instagram-opslag →</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-num">01</div>
+        <div class="product-icon-wrap">⭐</div>
+        <div class="product-name">Stempelkort 2.0</div>
+        <p class="product-desc">Digitalt loyalitetsprogram via QR-kode — ingen app for kunden. Stamkunder med 7+ stempler modtager automatisk en push-besked med tilbud.</p>
+        <span class="product-tag">↑ Øger tilbagevendende kunder</span>
+      </div>
+      <div class="product-card">
+        <div class="product-num">06</div>
+        <div class="product-icon-wrap">🛍️</div>
+        <div class="product-name">Bestil & Afhent</div>
+        <p class="product-desc">Dit eget takeaway-system på dit eget domæne. Kunder bestiller og betaler via Stripe. Du betaler fast månedspris — aldrig kommission per ordre.</p>
+        <span class="product-tag">💸 Spar op til 42 kr. per ordre</span>
+      </div>
+      <div class="product-card">
+        <div class="product-num">04</div>
+        <div class="product-icon-wrap">🪑</div>
+        <div class="product-name">Bordsreservation</div>
+        <p class="product-desc">Simpelt reservationssystem — gæster booker via QR-kode eller link, du ser en overskuelig kalender. Ingen kommission per kuvert. Nogensinde.</p>
+        <span class="product-tag">⬇ Fjern telefonafbrydelser</span>
+      </div>
+      <div class="product-card">
+        <div class="product-num">05</div>
+        <div class="product-icon-wrap">💬</div>
+        <div class="product-name">Anonym feedback</div>
+        <p class="product-desc">Kunder giver stjerner og kommentarer anonymt via QR-kode ved bordet. Du kan reagere på dårlig feedback med en rabatkode — uden nogensinde at vide hvem det er.</p>
+        <span class="product-tag">🔒 100% anonym</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WOLT COMPARISON -->
+<section class="comparison">
+  <div class="section-inner">
+    <div class="section-eyebrow">Sammenligning</div>
+    <h2 class="section-title">Hvad koster det dig<br>at bruge Wolt?</h2>
+    <p class="section-sub">En gennemsnitlig café med 30 takeaway-ordrer om dagen mister over 350.000 kr. om året til kommission.</p>
+    <div class="comp-table">
+      <div class="comp-header">
+        <span></span><span style="text-align:center;">Wolt / The Fork</span><span style="text-align:center;">LokalKit</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-feature">Kommission per ordre</span>
+        <span class="comp-val comp-them">25–30%</span>
+        <span class="comp-val comp-us">0 kr.</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-feature">Månedlig fast pris</span>
+        <span class="comp-val comp-them">Op til 1.500 kr.</span>
+        <span class="comp-val comp-us">249 kr.</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-feature">Betaling per kuvert</span>
+        <span class="comp-val comp-them">1–3 kr. pr. gæst</span>
+        <span class="comp-val comp-us">Aldrig</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-feature">Kræver app-download</span>
+        <span class="comp-val comp-them">Ja</span>
+        <span class="comp-val comp-us">Nej</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-feature">Du ejer kundedataene</span>
+        <span class="comp-val comp-them">Nej</span>
+        <span class="comp-val comp-us">Ja</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-feature">Stempelkort + feedback inkluderet</span>
+        <span class="comp-val comp-them">Nej</span>
+        <span class="comp-val comp-us">Ja</span>
+      </div>
+    </div>
+    <div class="comp-savings">
+      <div>
+        <div class="savings-title">En café med 20 daglige takeaway-ordrer à 120 kr.</div>
+        <div class="savings-sub">Wolt tager 28% = 33,60 kr. per ordre. Det er 672 kr. om dagen, 4.704 kr. om ugen. Med LokalKit betaler du 249 kr. om måneden — og beholder resten.</div>
+      </div>
+      <div>
+        <div class="savings-num">~240.000<span>kr. sparet/år</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-inner">
+    <div class="section-eyebrow">Sådan virker det</div>
+    <h2 class="section-title">Klar på under 10 minutter</h2>
+    <p class="section-sub">Ingen teknisk viden nødvendig. Ingen installation. Ingen kontrakt.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Opret konto</div>
+        <p class="step-text">Indtast dit café-navn, vælg din brandfarve og tilføj dine produkter. Tager 5 minutter.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Print QR-koder</div>
+        <p class="step-text">Hæng dem op ved kassen, ved bordene og ved udgangen. Kunder scanner — ingen app nødvendig.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Forbind Stripe</div>
+        <p class="step-text">Tilslut din Stripe-konto for takeaway-betalinger. Pengene går direkte til dig — vi tager ingen del.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Følg med live</div>
+        <p class="step-text">Se ordrer, reservationer og feedback i realtid fra dit telefon eller tablet bag disken.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="priser" style="background:var(--paper);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Priser</div>
+    <h2 class="section-title">Simpel og gennemsigtig<br>prissætning</h2>
+    <p class="section-sub">Ingen skjulte gebyrer. Ingen kommission. Ingen binding. Opsig med én måneds varsel.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-amount"><sup>fra</sup>149</div>
+        <div class="price-period">kr. / måned · 2 produkter</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Valgfri 2 ud af 5 moduler</li>
+          <li>Op til 200 kunder</li>
+          <li>QR-kode generator</li>
+          <li>E-mail support</li>
+          <li class="dim">AI dagsmenu</li>
+          <li class="dim">Stripe takeaway</li>
+        </ul>
+        <a href="#" class="price-cta price-cta-ghost">Kom i gang gratis</a>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">Mest populær</div>
+        <div class="price-name">Pro</div>
+        <div class="price-amount"><sup></sup>249</div>
+        <div class="price-period">kr. / måned · alle 5 moduler</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Alle 5 moduler inkluderet</li>
+          <li>Ubegrænset kunder</li>
+          <li>AI-genereret dagsmenu</li>
+          <li>Stripe takeaway (0% kommission)</li>
+          <li>Push-notifikationer til kunder</li>
+          <li>Prioriteret dansk support</li>
+        </ul>
+        <a href="#" class="price-cta price-cta-solid">Start 14 dages gratis prøve</a>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Årsabonnement</div>
+        <div class="price-amount"><sup></sup>1990</div>
+        <div class="price-period">kr. / år · spar 1.000 kr.</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Alt i Pro inkluderet</li>
+          <li>2 måneder gratis</li>
+          <li>Opsætningshjælp inkluderet</li>
+          <li>Brugerdefineret domæne</li>
+          <li>Dedikeret onboarding</li>
+          <li>Tidlig adgang til nye moduler</li>
+        </ul>
+        <a href="#" class="price-cta price-cta-ghost">Kontakt os</a>
+      </div>
+    </div>
+    <div class="price-guarantee">
+      <span>🔒</span>
+      <span>14 dages gratis prøveperiode · Ingen kreditkort krævet · Opsig til enhver tid</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--fog);">
+  <div class="section-inner">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">Ofte stillede spørgsmål</h2>
+    <div class="faq-list">
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>Skal mine kunder downloade en app?</span><span class="faq-toggle">+</span></div>
+        <div class="faq-a">Nej — aldrig. Alt virker via QR-koder i browseren. Kunden scanner, og siden åbner med det samme. Ingen friktion, ingen app store.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>Tager I kommission af mine takeaway-ordrer?</span><span class="faq-toggle">+</span></div>
+        <div class="faq-a">Aldrig. Du betaler kun den faste månedspris. Stripe tager deres standard transaktionsgebyr (ca. 1,4% + 1,80 kr. for EU-kort), men det er direkte til dem — vi ser ikke en krone af din omsætning.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>Hvad sker der med mine data hvis jeg opsiger?</span><span class="faq-toggle">+</span></div>
+        <div class="faq-a">Du kan til enhver tid eksportere alle dine kundedata som CSV. Dine data slettes fra vores servere inden for 30 dage efter opsigelse. Du ejer dine data — altid.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>Er det GDPR-kompatibelt?</span><span class="faq-toggle">+</span></div>
+        <div class="faq-a">Ja. Data opbevares på europæiske servere. Kunder giver eksplicit samtykke ved første brug. Feedbacksystemet er designet til at være 100% anonymt. Vi kan hjælpe dig med din databehandleraftale.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>Kan jeg beholde mit Wolt-abonnement mens jeg prøver LokalKit?</span><span class="faq-toggle">+</span></div>
+        <div class="faq-a">Selvfølgelig. Mange starter med at bruge LokalKit til stempelkort og feedback, og derefter tilføjer takeaway efterhånden som kunderne vænner sig til det. Der er ingen eksklusivitet.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q"><span>Fungerer AI-dagsmenu på dansk?</span><span class="faq-toggle">+</span></div>
+        <div class="faq-a">Ja — LokalKit er bygget fra bunden til det danske marked. Dagsmenu-funktionen genererer tekst på dansk, med dansk tone-of-voice, og poster direkte til din Facebook- og Instagram-side.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FOOTER -->
+<section class="cta-footer">
+  <div class="section-eyebrow" style="color:var(--latte);justify-content:center;margin-bottom:20px;">
+    <span style="display:flex;align-items:center;gap:8px;"><span style="display:block;width:20px;height:1px;background:var(--latte);"></span>Kom i gang i dag</span>
+  </div>
+  <h2 class="section-title">Din café fortjener<br><em style="color:var(--latte);">bedre værktøjer.</em></h2>
+  <p class="section-sub">Prøv gratis i 14 dage. Intet kreditkort. Opsig til enhver tid.</p>
+  <div class="cta-footer-actions">
+    <a href="#" class="btn-primary" style="background:var(--caramel);">Start gratis prøveperiode →</a>
+    <a href="mailto:hej@lokalkit.dk" class="btn-ghost" style="border-color:rgba(247,242,234,0.2);color:rgba(247,242,234,0.5);">Skriv til os</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">LokalKit</div>
+    <div style="margin-top:4px;">© 2025 Helgason Digital · CVR 43931776</div>
+  </div>
+  <div style="display:flex;gap:24px;">
+    <a href="#">Privatlivspolitik</a>
+    <a href="#">Handelsbetingelser</a>
+    <a href="mailto:hej@lokalkit.dk">hej@lokalkit.dk</a>
+  </div>
+</footer>
+
+</body>
+</html>
