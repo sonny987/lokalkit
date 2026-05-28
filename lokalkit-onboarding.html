@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velkommen til LokalKit 🎉</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--espresso:#1C1008;--caramel:#7B4F2E;--latte:#B5845A;--cream:#F7F2EA;--paper:#FDF9F3;--fog:#EDE6D9;--muted:#7A6654;--green:#2C5F2E;--green-bg:#EAF3DE;}
+body{font-family:'Outfit',sans-serif;background:var(--paper);color:var(--espresso);min-height:100vh;}
+.nav{height:56px;background:var(--espresso);display:flex;align-items:center;padding:0 5vw;justify-content:space-between;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:white;display:flex;align-items:center;gap:8px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--latte);}
+.container{max-width:680px;margin:0 auto;padding:60px 24px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+.fade{animation:fadeUp 0.5s ease both;}
+.d1{animation-delay:0.1s;} .d2{animation-delay:0.2s;} .d3{animation-delay:0.25s;} .d4{animation-delay:0.3s;} .d5{animation-delay:0.35s;}
+.hero{text-align:center;margin-bottom:48px;}
+.hero-icon{width:72px;height:72px;border-radius:50%;background:var(--green-bg);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:30px;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;line-height:1.1;margin-bottom:12px;}
+.hero h1 em{font-style:italic;color:var(--caramel);}
+.hero p{font-size:15px;color:var(--muted);font-weight:300;line-height:1.7;}
+.steps{margin-bottom:40px;}
+.step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--fog);}
+.step:last-child{border:none;}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--espresso);color:white;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex-shrink:0;font-family:'Cormorant Garamond',serif;}
+.step.done .step-num{background:var(--green);}
+.step-content{flex:1;}
+.step-title{font-size:15px;font-weight:500;margin-bottom:4px;}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:10px;}
+.step-action{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:6px;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;border:none;font-family:'Outfit',sans-serif;}
+.btn-dark{background:var(--espresso);color:white;}
+.btn-dark:hover{background:#2C1A0A;}
+.btn-outline{background:transparent;color:var(--muted);border:1px solid var(--fog);}
+.btn-outline:hover{border-color:var(--caramel);color:var(--espresso);}
+.divider{height:1px;background:var(--fog);margin:40px 0;}
+.support{background:var(--fog);border-radius:12px;padding:24px;text-align:center;}
+.support p{font-size:14px;color:var(--muted);margin-bottom:12px;line-height:1.65;}
+.support a{color:var(--caramel);text-decoration:none;font-weight:500;}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;}
+.module-pill{background:white;border-radius:8px;padding:12px 14px;font-size:13px;display:flex;align-items:center;gap:8px;border:1px solid var(--fog);}
+.module-pill span{font-size:18px;}
+.check{color:var(--green);font-weight:600;}
+footer{text-align:center;padding:32px;font-size:12px;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo"><div class="dot"></div>LokalKit</div>
+  <span style="font-size:13px;color:rgba(255,255,255,0.4);">Onboarding</span>
+</nav>
+
+<div class="container">
+  <div class="hero fade d1">
+    <div class="hero-icon">🎉</div>
+    <h1>Velkommen til<br><em>LokalKit Pro</em></h1>
+    <p>Betalingen gik igennem — din café er nu klar til at tage imod kunder digitalt. Følg de 3 trin herunder og vær live inden for 10 minutter.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step done fade d2">
+      <div class="step-num">✓</div>
+      <div class="step-content">
+        <div class="step-title">Betaling bekræftet</div>
+        <div class="step-desc">Du har adgang til alle 5 moduler i 14 dage gratis. Herefter trækkes 249 kr./md. automatisk.</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--green);background:var(--green-bg);padding:5px 12px;border-radius:20px;">✓ Pro plan aktiv</div>
+      </div>
+    </div>
+
+    <div class="step fade d3">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Opsæt din café</div>
+        <div class="step-desc">Tilføj café-navn, åbningstider og din brandfarve. Det tager 2 minutter og gør alle QR-koder og opslag til dit eget brand.</div>
+        <a href="lokalkit-dashboard.html" class="step-action btn-dark">Åbn dashboard →</a>
+      </div>
+    </div>
+
+    <div class="step fade d4">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Print dine QR-koder</div>
+        <div class="step-desc">I dashboardet under "QR-koder" finder du én kode per modul. Print dem og hæng dem op — ved kassen, ved bordene og ved indgangen.</div>
+        <div style="background:var(--fog);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.7;margin-top:8px;">
+          💡 <strong>Tip:</strong> Start med stempelkortet ved kassen. Det er det modul der hurtigst giver dig stamkunder.
+        </div>
+      </div>
+    </div>
+
+    <div class="step fade d5">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Forbind Stripe til takeaway</div>
+        <div class="step-desc">For at modtage takeaway-betalinger skal du forbinde din Stripe-konto i dashboardet under Indstillinger → Konto. Har du ikke Stripe endnu, er det gratis at oprette.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <a href="https://dashboard.stripe.com" target="_blank" class="step-action btn-dark">Åbn Stripe →</a>
+          <a href="lokalkit-dashboard.html" class="step-action btn-outline">Gå til indstillinger</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade d5">
+    <div style="font-size:14px;font-weight:500;margin-bottom:14px;">Dine 5 moduler er aktive</div>
+    <div class="modules">
+      <div class="module-pill"><span>⭐</span><span>Stempelkort 2.0</span><span class="check" style="margin-left:auto;">✓</span></div>
+      <div class="module-pill"><span>☕</span><span>Dagsmenu → Instagram</span><span class="check" style="margin-left:auto;">✓</span></div>
+      <div class="module-pill"><span>🪑</span><span>Bordsreservation</span><span class="check" style="margin-left:auto;">✓</span></div>
+      <div class="module-pill"><span>💬</span><span>Anonym feedback</span><span class="check" style="margin-left:auto;">✓</span></div>
+      <div class="module-pill"><span>🛍️</span><span>Bestil & Afhent</span><span class="check" style="margin-left:auto;">✓</span></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="support fade d5">
+    <p>Spørgsmål? Vi sidder klar på <a href="mailto:hej@lokalkit.dk">hej@lokalkit.dk</a> og svarer inden for én hverdag.<br>Du kan også finde guides og svar på <a href="#">support.lokalkit.dk</a>.</p>
+    <a href="lokalkit-dashboard.html" class="step-action btn-dark" style="margin:0 auto;">Gå til dashboard →</a>
+  </div>
+</div>
+
+<footer>© 2025 LokalKit · Helgason Digital · <a href="mailto:hej@lokalkit.dk" style="color:var(--muted);">hej@lokalkit.dk</a></footer>
+</body>
+</html>

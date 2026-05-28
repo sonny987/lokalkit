@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LokalKit — Dashboard</title>
+<link rel="manifest" href="#"/>
+<meta name="theme-color" content="#1C1008"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#F7F2EA;--surface:#FFFFFF;--surface2:#F0EAE0;--border:#E4DAD0;--border2:#D4C8BA;
+  --ink:#1C1008;--muted:#7A6654;--light:#C4B09A;
+  --accent:#7B4F2E;--accent2:#B5845A;--espresso:#1C1008;
+  --green:#2C5F2E;--green-bg:#EAF3DE;--green-border:#B8D99A;
+  --yellow:#BA7517;--yellow-bg:#FEF5E0;--yellow-border:#F0D580;
+  --red:#C0392B;--red-bg:#FDECEA;--red-border:#F5C4C0;
+  --blue:#185FA5;--blue-bg:#E6F1FB;--blue-border:#A8CBF0;
+  --sidebar-w:220px;
+  --radius:8px;--radius-lg:14px;
+}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;overflow-x:hidden;}
+input,select,textarea,button{font-family:'Outfit',sans-serif;}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  background:var(--espresso);
+  display:flex;flex-direction:column;
+  height:100vh;position:sticky;top:0;
+  overflow-y:auto;
+}
+.sidebar-logo{
+  padding:20px 20px 8px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;color:white;
+  display:flex;align-items:center;gap:8px;
+}
+.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);}
+.sidebar-cafe{
+  padding:4px 20px 16px;
+  font-size:12px;color:rgba(255,255,255,0.35);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.nav-section{padding:0 10px;margin-bottom:4px;}
+.nav-label{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,0.25);padding:8px 10px 4px;}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px;border-radius:var(--radius);
+  font-size:13px;font-weight:400;color:rgba(255,255,255,0.55);
+  cursor:pointer;transition:all 0.15s;
+  margin-bottom:1px;
+  border:none;background:transparent;width:100%;text-align:left;
+}
+.nav-item i{font-size:16px;flex-shrink:0;}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.85);}
+.nav-item.active{background:var(--accent);color:white;font-weight:500;}
+.nav-badge{
+  margin-left:auto;background:var(--accent2);color:white;
+  font-size:10px;font-weight:600;padding:1px 6px;border-radius:20px;
+}
+.sidebar-bottom{margin-top:auto;padding:16px 10px;border-top:1px solid rgba(255,255,255,0.07);}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+.topbar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:0 28px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+  position:sticky;top:0;z-index:10;
+}
+.topbar-title{font-size:15px;font-weight:500;}
+.topbar-actions{display:flex;align-items:center;gap:10px;}
+.content{flex:1;padding:28px;overflow-y:auto;}
+
+/* CARDS */
+.card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:20px;}
+.card-sm{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:14px;}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{
+  background:var(--surface);border-radius:var(--radius-lg);
+  border:1px solid var(--border);padding:18px 20px;
+}
+.stat-label{font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--ink);line-height:1;}
+.stat-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+.stat-trend{font-size:12px;font-weight:500;margin-top:6px;display:flex;align-items:center;gap:4px;}
+.trend-up{color:var(--green);}
+.trend-down{color:var(--red);}
+
+/* GRID LAYOUTS */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+/* BUTTONS */
+.btn{padding:9px 16px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all 0.15s;}
+.btn:hover{border-color:var(--border2);color:var(--ink);}
+.btn-primary{background:var(--espresso);color:white;border:none;padding:10px 18px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background 0.15s;}
+.btn-primary:hover{background:#2C1A0A;}
+.btn-accent{background:var(--accent);color:white;border:none;padding:10px 18px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+.btn-danger{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);padding:8px 14px;border-radius:var(--radius);font-size:13px;cursor:pointer;}
+.btn-sm{padding:6px 12px;font-size:12px;}
+.btn-full{width:100%;justify-content:center;}
+
+/* FORM */
+.form-group{margin-bottom:14px;}
+.form-label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px;font-weight:500;}
+.form-input{width:100%;padding:9px 12px;border-radius:var(--radius);border:1px solid var(--border);font-size:14px;background:var(--surface);color:var(--ink);outline:none;transition:border-color 0.15s;}
+.form-input:focus{border-color:var(--accent);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form-hint{font-size:11px;color:var(--light);margin-top:4px;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500;}
+.badge-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+.badge-yellow{background:var(--yellow-bg);color:var(--yellow);border:1px solid var(--yellow-border);}
+.badge-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);}
+.badge-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);}
+.badge-gray{background:var(--surface2);color:var(--muted);border:1px solid var(--border);}
+
+/* TABLE */
+.table{width:100%;border-collapse:collapse;}
+.table th{text-align:left;font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--border);font-weight:500;}
+.table td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.table tr:last-child td{border:none;}
+.table tr:hover td{background:var(--bg);}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--surface2);padding:3px;border-radius:var(--radius);margin-bottom:20px;}
+.tab-btn{flex:1;padding:7px;border-radius:6px;border:none;background:transparent;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;text-align:center;transition:all 0.15s;}
+.tab-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,0.08);}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:var(--espresso);color:white;
+  padding:12px 18px;border-radius:var(--radius);
+  font-size:13px;font-weight:500;
+  transform:translateY(80px);opacity:0;
+  transition:all 0.3s;pointer-events:none;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.15);
+}
+#toast.show{transform:translateY(0);opacity:1;}
+
+/* PROGRESS BAR */
+.progress{height:5px;border-radius:3px;background:var(--border);overflow:hidden;margin-top:6px;}
+.progress-fill{height:100%;border-radius:3px;background:var(--accent);transition:width 0.5s;}
+
+/* AVATAR */
+.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.section-title{font-size:15px;font-weight:600;color:var(--ink);}
+.section-sub{font-size:13px;color:var(--muted);}
+
+/* MODULE HEADER */
+.module-header{margin-bottom:24px;}
+.module-eyebrow{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.module-eyebrow::before{content:'';width:16px;height:1px;background:var(--accent);}
+.module-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--ink);}
+.module-desc{font-size:14px;color:var(--muted);margin-top:4px;font-weight:300;}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:48px 20px;}
+.empty i{font-size:36px;color:var(--light);display:block;margin-bottom:12px;}
+.empty p{font-size:14px;color:var(--muted);}
+
+/* STAMP VISUAL */
+.stamp-grid{display:grid;gap:5px;}
+.stamp-cell{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.stamp-filled{background:var(--accent);color:white;}
+.stamp-empty{background:var(--surface2);color:var(--light);border:1px solid var(--border);}
+
+/* STAR */
+.stars-display{color:#EF9F27;letter-spacing:1px;}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:none;}}
+.page{animation:fadeIn 0.2s ease;}
+
+/* MOBILE */
+@media(max-width:768px){
+  .sidebar{position:fixed;left:-100%;z-index:100;transition:left 0.25s;}
+  .sidebar.open{left:0;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .grid-2{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .content{padding:16px;}
+  .topbar{padding:0 16px;}
+}
+
+/* QR CODE PLACEHOLDER */
+.qr-box{
+  width:120px;height:120px;background:var(--ink);
+  border-radius:var(--radius);display:inline-flex;
+  align-items:center;justify-content:center;
+  font-size:11px;color:rgba(255,255,255,0.3);
+  letter-spacing:0.5px;text-align:center;
+  margin:8px 0;
+}
+.chart-bar{
+  display:flex;align-items:flex-end;gap:6px;height:80px;
+}
+.bar{
+  flex:1;background:var(--accent);opacity:0.7;border-radius:4px 4px 0 0;
+  transition:height 0.4s;cursor:pointer;
+}
+.bar:hover{opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><div class="logo-dot"></div>LokalKit</div>
+  <div class="sidebar-cafe">
+    <i class="ti ti-coffee" style="font-size:13px;"></i>
+    <span id="sidebar-cafe-name">Café Hygge</span>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Oversigt</div>
+    <button class="nav-item active" onclick="navigate('overview')">
+      <i class="ti ti-layout-dashboard"></i> Dashboard
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Moduler</div>
+    <button class="nav-item" onclick="navigate('stamkort')">
+      <i class="ti ti-star"></i> Stempelkort
+    </button>
+    <button class="nav-item" onclick="navigate('dagsmenu')">
+      <i class="ti ti-photo"></i> Dagsmenu
+    </button>
+    <button class="nav-item" onclick="navigate('reservation')">
+      <i class="ti ti-calendar"></i> Reservation
+    </button>
+    <button class="nav-item" onclick="navigate('feedback')">
+      <i class="ti ti-message-circle"></i> Feedback
+    </button>
+    <button class="nav-item" onclick="navigate('takeaway')">
+      <i class="ti ti-shopping-bag"></i> Bestil & Afhent
+      <span class="nav-badge" id="order-badge" style="display:none">0</span>
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Administration</div>
+    <button class="nav-item" onclick="navigate('qr')">
+      <i class="ti ti-qrcode"></i> QR-koder
+    </button>
+    <button class="nav-item" onclick="navigate('settings')">
+      <i class="ti ti-settings"></i> Indstillinger
+    </button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <button class="nav-item" style="color:rgba(255,255,255,0.3);" onclick="navigate('settings')">
+      <i class="ti ti-user-circle"></i>
+      <div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);" id="sidebar-owner-name">Ejer</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.2);">Pro plan</div>
+      </div>
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button onclick="toggleSidebar()" class="btn btn-sm" style="display:none;padding:6px 8px;" id="menu-btn">
+        <i class="ti ti-menu-2"></i>
+      </button>
+      <span class="topbar-title" id="page-title">Dashboard</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm" onclick="showToast('Alle moduler er opdateret ✓')">
+        <i class="ti ti-refresh" style="font-size:14px;"></i>
+      </button>
+      <button class="btn-primary btn-sm" onclick="navigate('takeaway')">
+        <i class="ti ti-shopping-bag" style="font-size:13px;"></i>
+        Ordrer <span id="topbar-orders" style="background:rgba(255,255,255,0.2);padding:1px 6px;border-radius:10px;font-size:11px;margin-left:2px;">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="content" id="content"></div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const KEY = 'lk_dashboard_v1';
+const DAYS = ['Søn','Man','Tir','Ons','Tor','Fre','Lør'];
+const MONTHS = ['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
+
+function defaultState() {
+  return {
+    cafe: { name:'Café Hygge', owner:'Mads Jensen', color:'#7B4F2E', email:'hej@cafehygge.dk', cvr:'', address:'' },
+    customers: [
+      {id:1,name:'Anna Hansen',phone:'12345678',stamps:7,totalRedeemed:2,joined:'2025-01-15',lastSeen:'2025-05-26'},
+      {id:2,name:'Lars Møller',phone:'87654321',stamps:9,totalRedeemed:1,joined:'2025-02-20',lastSeen:'2025-05-27'},
+      {id:3,name:'Mette Krog',phone:'',stamps:3,totalRedeemed:0,joined:'2025-03-10',lastSeen:'2025-05-24'},
+      {id:4,name:'Peter Nielsen',phone:'11223344',stamps:6,totalRedeemed:3,joined:'2025-01-05',lastSeen:'2025-05-25'},
+    ],
+    stampGoal: 9,
+    stampReward: '1 gratis kaffe',
+    menu: [
+      {id:1,name:'Avocadotoast',desc:'Surdejsbrød, avocado, chili',cat:'Morgenmad',price:79,active:true},
+      {id:2,name:'Laksesandwich',desc:'Røget laks, kapers, citronmayonnaise',cat:'Frokost',price:89,active:true},
+      {id:3,name:'Flat white',desc:'Dobbelt espresso, dampet sødmælk',cat:'Kaffe',price:45,active:true},
+      {id:4,name:'Croissant',desc:'Smørsprød, bagt frisk',cat:'Bagværk',price:35,active:true},
+      {id:5,name:'Tomatsoup',desc:'Hjemmelavet med frisk basilikum',cat:'Frokost',price:69,active:true},
+    ],
+    orders: [
+      {id:1041,date:'2025-05-27',time:'09:14',items:[{name:'Laksesandwich',price:89,qty:2}],total:178,name:'Sofie B.',phone:'',note:'',status:'new'},
+      {id:1040,date:'2025-05-27',time:'09:02',items:[{name:'Flat white',price:45,qty:1},{name:'Croissant',price:35,qty:2}],total:115,name:'Bo K.',phone:'',note:'Ingen sukker',status:'ready'},
+      {id:1039,date:'2025-05-26',time:'15:30',items:[{name:'Avocadotoast',price:79,qty:1}],total:79,name:'Nina P.',phone:'',note:'',status:'done'},
+    ],
+    nextOrderId: 1042,
+    reservations: [
+      {id:1,date:'2025-05-27',time:'12:00',guests:2,name:'Lars Møller',phone:'87654321',note:'Vindue hvis muligt',status:'confirmed'},
+      {id:2,date:'2025-05-27',time:'18:30',guests:4,name:'Familie Krog',phone:'',note:'Fødselsdag',status:'confirmed'},
+      {id:3,date:'2025-05-28',time:'11:00',guests:2,name:'Anna Hansen',phone:'12345678',note:'',status:'confirmed'},
+    ],
+    nextResId: 4,
+    feedback: [
+      {id:1,stars:5,comment:null,time:'2025-05-27T08:30:00',responded:false,code:null},
+      {id:2,stars:2,comment:'Kaffen var kold og ventetiden for lang',time:'2025-05-26T14:15:00',responded:false,code:null},
+      {id:3,stars:4,comment:null,time:'2025-05-26T11:00:00',responded:false,code:null},
+      {id:4,stars:5,comment:'Verdens bedste croissant!',time:'2025-05-25T10:00:00',responded:false,code:null},
+      {id:5,stars:3,comment:'Okay, men lidt dyrt',time:'2025-05-24T13:00:00',responded:true,code:'UNDSKYLD15'},
+    ],
+    nextFeedbackId: 6,
+    hours: {open:'08:00',close:'18:00',closed:[0]},
+    currentPage: 'overview',
+    menuTab: 0,
+    stampTab: 0,
+    fbTab: 0,
+    resTab: 0,
+    orderTab: 0,
+    takeawayTab: 0,
+    newCustName:'', newCustPhone:'',
+    editMenuItem: null,
+    newResDate:'', newResTime:'', newResGuests:2, newResName:'', newResPhone:'', newResNote:'',
+    selectedResDate: '2025-05-27',
+    calOffset: 0,
+    captionResult: '',
+    captionLoading: false,
+    menuInputs: ['','','','',''],
+    menuDescs: ['','','','',''],
+    settingsTab: 0,
+  };
+}
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || defaultState(); }
+  catch { return defaultState(); }
+}
+function saveState() { localStorage.setItem(KEY, JSON.stringify(S)); }
+
+let S = loadState();
+S.captionLoading = false;
+let currentPage = S.currentPage || 'overview';
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return DAYS[d.getDay()] + ' ' + d.getDate() + '. ' + MONTHS[d.getMonth()];
+}
+function fmtDateKey(d) { return d.toISOString().slice(0,10); }
+function today() { return fmtDateKey(new Date()); }
+function fmtTime(iso) {
+  const d = new Date(iso);
+  return d.toLocaleTimeString('da-DK', {hour:'2-digit',minute:'2-digit'});
+}
+function getWeekDays(offset) {
+  const now = new Date();
+  now.setDate(now.getDate() - now.getDay() + 1 + offset*7);
+  return Array.from({length:7}, (_,i) => { const d=new Date(now); d.setDate(now.getDate()+i); return fmtDateKey(d); });
+}
+
+let toastTimer;
+function showToast(msg, type='ok') {
+  const t = document.getElementById('toast');
+  const icon = type==='warn'?'ti-alert-triangle':type==='err'?'ti-x':'ti-check';
+  t.innerHTML = `<i class="ti ${icon}"></i>${msg}`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function navigate(page) {
+  currentPage = page;
+  S.currentPage = page;
+  saveState();
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const map = {overview:0,stamkort:1,dagsmenu:2,reservation:3,feedback:4,takeaway:5,qr:6,settings:7};
+  const items = document.querySelectorAll('.nav-item');
+  if (items[map[page]]) items[map[page]].classList.add('active');
+  const titles = {overview:'Dashboard',stamkort:'Stempelkort',dagsmenu:'Dagsmenu',reservation:'Reservation',feedback:'Feedback',takeaway:'Bestil & Afhent',qr:'QR-koder',settings:'Indstillinger'};
+  document.getElementById('page-title').textContent = titles[page] || page;
+  renderPage();
+  window.scrollTo(0,0);
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function updateBadges() {
+  const newOrders = S.orders.filter(o=>o.status==='new').length;
+  const badge = document.getElementById('order-badge');
+  const topbar = document.getElementById('topbar-orders');
+  if (badge) { badge.style.display = newOrders>0?'':'none'; badge.textContent=newOrders; }
+  if (topbar) topbar.textContent = newOrders;
+  document.getElementById('sidebar-cafe-name').textContent = S.cafe.name;
+  document.getElementById('sidebar-owner-name').textContent = S.cafe.owner || 'Ejer';
+}
+
+// ─── RENDER ROUTER ────────────────────────────────────────────────────────────
+function renderPage() {
+  const el = document.getElementById('content');
+  const pages = {overview:renderOverview,stamkort:renderStamkort,dagsmenu:renderDagsmenu,reservation:renderReservation,feedback:renderFeedback,takeaway:renderTakeaway,qr:renderQR,settings:renderSettings};
+  el.className = 'content page';
+  el.innerHTML = (pages[currentPage]||renderOverview)();
+  updateBadges();
+  if (currentPage==='qr') generateQRCodes();
+  if (currentPage==='dagsmenu') restoreMenuInputs();
+}
+
+// ─── OVERVIEW ────────────────────────────────────────────────────────────────
+function renderOverview() {
+  const todayOrders = S.orders.filter(o=>o.date===today());
+  const revenue = S.orders.filter(o=>o.status==='done').reduce((a,o)=>a+o.total,0);
+  const newOrders = S.orders.filter(o=>o.status==='new').length;
+  const avgFeedback = S.feedback.length ? (S.feedback.reduce((a,f)=>a+f.stars,0)/S.feedback.length).toFixed(1) : '–';
+  const stampsToday = 4;
+  const readyCustomers = S.customers.filter(c=>c.stamps>=S.stampGoal);
+  const todayRes = S.reservations.filter(r=>r.date===today()&&r.status==='confirmed');
+
+  return `
+  <div class="module-header">
+    <div class="module-eyebrow">Overblik</div>
+    <div class="module-title">${S.cafe.name}</div>
+    <div class="module-desc">${fmtDate(today())} — Velkommen tilbage</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label"><i class="ti ti-coin" style="font-size:14px;"></i> Omsætning</div>
+      <div class="stat-val">${revenue}</div>
+      <div class="stat-sub">kr. i alt</div>
+      <div class="stat-trend trend-up"><i class="ti ti-trending-up" style="font-size:13px;"></i> +12% ift. i går</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label"><i class="ti ti-shopping-bag" style="font-size:14px;"></i> Ordrer</div>
+      <div class="stat-val">${todayOrders.length}</div>
+      <div class="stat-sub">i dag · ${newOrders} nye</div>
+      ${newOrders>0?`<div class="stat-trend trend-up" style="color:var(--blue);cursor:pointer;" onclick="navigate('takeaway')">${newOrders} afventer svar →</div>`:'<div class="stat-trend" style="color:var(--muted);">Ingen nye</div>'}
+    </div>
+    <div class="stat-card">
+      <div class="stat-label"><i class="ti ti-message-circle" style="font-size:14px;"></i> Feedback</div>
+      <div class="stat-val">${avgFeedback}</div>
+      <div class="stat-sub">★ gennemsnit · ${S.feedback.length} svar</div>
+      ${S.feedback.filter(f=>f.stars<3&&!f.responded).length>0?
+        `<div class="stat-trend" style="color:var(--yellow);cursor:pointer;" onclick="navigate('feedback')">${S.feedback.filter(f=>f.stars<3&&!f.responded).length} ubesvaret lav ↗</div>`:
+        '<div class="stat-trend trend-up">Ingen opfølgning nødvendig</div>'}
+    </div>
+    <div class="stat-card">
+      <div class="stat-label"><i class="ti ti-users" style="font-size:14px;"></i> Stamkunder</div>
+      <div class="stat-val">${S.customers.length}</div>
+      <div class="stat-sub">${readyCustomers.length} klar til belønning</div>
+      ${readyCustomers.length>0?`<div class="stat-trend" style="color:var(--accent);cursor:pointer;" onclick="navigate('stamkort')">${readyCustomers.length} skal have ${S.stampReward} →</div>`:'<div class="stat-trend trend-up">Ingen klar endnu</div>'}
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px;">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Aktive ordrer</div>
+          <div class="section-sub">${S.orders.filter(o=>o.status!=='done').length} afventer handling</div>
+        </div>
+        <button class="btn btn-sm" onclick="navigate('takeaway')">Se alle <i class="ti ti-arrow-right" style="font-size:12px;"></i></button>
+      </div>
+      ${S.orders.filter(o=>o.status!=='done').length===0?
+        `<div class="empty"><i class="ti ti-check"></i><p>Ingen aktive ordrer</p></div>`:
+        S.orders.filter(o=>o.status!=='done').map(o=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:14px;font-weight:500;">#${o.id} · ${o.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${o.items.map(i=>i.qty+'× '+i.name).join(', ')}</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge ${o.status==='new'?'badge-blue':o.status==='accepted'?'badge-yellow':'badge-green'}">${o.status==='new'?'Ny':o.status==='accepted'?'Accepteret':'Klar'}</span>
+            <div style="font-size:13px;font-weight:500;margin-top:4px;">${o.total} kr.</div>
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Reservationer i dag</div>
+          <div class="section-sub">${todayRes.length} bekræftede</div>
+        </div>
+        <button class="btn btn-sm" onclick="navigate('reservation')">Se alle <i class="ti ti-arrow-right" style="font-size:12px;"></i></button>
+      </div>
+      ${todayRes.length===0?
+        `<div class="empty"><i class="ti ti-calendar-off"></i><p>Ingen reservationer i dag</p></div>`:
+        todayRes.sort((a,b)=>a.time.localeCompare(b.time)).map(r=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:16px;font-weight:600;color:var(--accent);min-width:44px;">${r.time}</div>
+            <div>
+              <div style="font-size:14px;font-weight:500;">${r.name}</div>
+              <div style="font-size:12px;color:var(--muted);">${r.guests} gæster${r.note?' · "'+r.note+'"':''}</div>
+            </div>
+          </div>
+          <span class="badge badge-green">Bekræftet</span>
+        </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">Klar til belønning</div>
+      </div>
+      ${readyCustomers.length===0?
+        `<div class="empty" style="padding:20px;"><i class="ti ti-star"></i><p>Ingen kunder har fuldt kort</p></div>`:
+        readyCustomers.map(c=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="avatar" style="background:var(--accent);color:white;">${c.name.charAt(0)}</div>
+            <div>
+              <div style="font-size:14px;font-weight:500;">${c.name}</div>
+              <div style="font-size:12px;color:var(--muted);">${S.stampReward}</div>
+            </div>
+          </div>
+          <button class="btn-accent btn-sm" onclick="redeemStamp(${c.id})">Indløs</button>
+        </div>`).join('')}
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">Seneste feedback</div>
+      </div>
+      ${S.feedback.slice(0,4).map(f=>`
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <div class="stars-display" style="font-size:13px;">${'★'.repeat(f.stars)}${'☆'.repeat(5-f.stars)}</div>
+          ${f.comment?`<div style="font-size:12px;color:var(--muted);margin-top:2px;">"${f.comment.slice(0,50)}${f.comment.length>50?'…':''}"</div>`:''}
+        </div>
+        <div style="font-size:11px;color:var(--light);">${fmtTime(f.time)}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ─── STEMPELKORT ─────────────────────────────────────────────────────────────
+function renderStamkort() {
+  const t = S.stampTab||0;
+  const ready = S.customers.filter(c=>c.stamps>=S.stampGoal);
+  return `
+  <div class="module-header">
+    <div class="module-eyebrow">Modul 01</div>
+    <div class="module-title">Stempelkort</div>
+    <div class="module-desc">Digitalt loyalitetsprogram — kunder scanner QR, ingen app nødvendig</div>
+  </div>
+  <div class="tabs">
+    ${['Kunder','Tilføj','Indstillinger'].map((l,i)=>`<button class="tab-btn ${t===i?'active':''}" onclick="S.stampTab=${i};renderPage();">${l}${i===0&&ready.length>0?' ('+ready.length+' klar)':''}</button>`).join('')}
+  </div>
+  ${t===0?renderStampCustomers():t===1?renderStampAdd():renderStampSettings()}`;
+}
+
+function renderStampCustomers() {
+  if (!S.customers.length) return `<div class="empty"><i class="ti ti-users"></i><p>Ingen kunder endnu</p></div>`;
+  return `
+  <table class="table">
+    <thead><tr><th>Kunde</th><th>Fremskridt</th><th>Sidst set</th><th>Indløsninger</th><th></th></tr></thead>
+    <tbody>
+    ${S.customers.map(c => {
+      const pct = Math.min(100, c.stamps/S.stampGoal*100);
+      const ready = c.stamps >= S.stampGoal;
+      return `<tr>
+        <td><div style="display:flex;align-items:center;gap:8px;">
+          <div class="avatar" style="background:${ready?'var(--accent)':'var(--surface2)'};color:${ready?'white':'var(--muted)'};">${c.name.charAt(0)}</div>
+          <div><div style="font-size:14px;font-weight:500;">${c.name}</div><div style="font-size:12px;color:var(--muted);">${c.phone||'Intet tlf.'}</div></div>
+        </div></td>
+        <td style="min-width:140px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="progress" style="flex:1;"><div class="progress-fill" style="width:${pct}%;background:${ready?'var(--green)':'var(--accent)'};"></div></div>
+            <span style="font-size:12px;color:var(--muted);min-width:30px;">${c.stamps}/${S.stampGoal}</span>
+          </div>
+          ${ready?`<span class="badge badge-green" style="margin-top:4px;">Klar!</span>`:''}
+        </td>
+        <td style="font-size:13px;color:var(--muted);">${c.lastSeen}</td>
+        <td style="font-size:13px;">${c.totalRedeemed||0}×</td>
+        <td>
+          ${ready
+            ?`<button class="btn-accent btn-sm" onclick="redeemStamp(${c.id})"><i class="ti ti-gift"></i> Indløs</button>`
+            :`<button class="btn btn-sm" onclick="addStamp(${c.id})"><i class="ti ti-plus"></i> Stempel</button>`}
+        </td>
+      </tr>`;
+    }).join('')}
+    </tbody>
+  </table>`;
+}
+
+function renderStampAdd() {
+  return `
+  <div style="max-width:420px;">
+    <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">Tilføj en ny kunde manuelt ved kassen.</p>
+    <div class="form-group">
+      <label class="form-label">Navn *</label>
+      <input class="form-input" value="${S.newCustName||''}" oninput="S.newCustName=this.value;" placeholder="Anna Hansen">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Telefon <span style="color:var(--light);">(valgfri)</span></label>
+      <input class="form-input" type="tel" value="${S.newCustPhone||''}" oninput="S.newCustPhone=this.value;" placeholder="12 34 56 78">
+    </div>
+    <button class="btn-primary" onclick="addCustomer()" style="margin-top:6px;">
+      <i class="ti ti-user-plus"></i> Tilføj kunde
+    </button>
+    <div class="card" style="margin-top:24px;background:var(--bg);">
+      <div style="font-size:13px;font-weight:500;margin-bottom:6px;"><i class="ti ti-qrcode"></i> Selvbetjening</div>
+      <div style="font-size:13px;color:var(--muted);">Kunden scanner QR-koden fra siden "QR-koder" og opretter selv sit kort.</div>
+    </div>
+  </div>`;
+}
+
+function renderStampSettings() {
+  return `
+  <div style="max-width:420px;">
+    <div class="form-group">
+      <label class="form-label">Stempel mål</label>
+      <input class="form-input" type="number" min="3" max="20" value="${S.stampGoal}" oninput="S.stampGoal=parseInt(this.value)||9;">
+      <div class="form-hint">Antal køb før kunden får belønning</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Belønning</label>
+      <input class="form-input" value="${S.stampReward}" oninput="S.stampReward=this.value;" placeholder="1 gratis kaffe">
+    </div>
+    <button class="btn-primary" onclick="saveAndToast('Indstillinger gemt!')">
+      <i class="ti ti-device-floppy"></i> Gem
+    </button>
+  </div>`;
+}
+
+function addStamp(id) {
+  const c = S.customers.find(c=>c.id===id);
+  if (!c || c.stamps>=S.stampGoal) return;
+  c.stamps++; c.lastSeen = today();
+  if (c.stamps>=S.stampGoal) showToast(`🎉 ${c.name} har fuldt kort — giv ${S.stampReward}!`);
+  else showToast(`Stempel givet! ${c.stamps}/${S.stampGoal}`);
+  saveAndRender();
+}
+
+function redeemStamp(id) {
+  const c = S.customers.find(c=>c.id===id);
+  if (!c || c.stamps<S.stampGoal) return;
+  c.stamps=0; c.totalRedeemed=(c.totalRedeemed||0)+1;
+  showToast(`Kort indløst — ${c.name} starter forfra`);
+  saveAndRender();
+}
+
+function addCustomer() {
+  if (!S.newCustName||!S.newCustName.trim()) { showToast('Navn påkrævet','warn'); return; }
+  const ids = S.customers.map(c=>c.id);
+  const newId = ids.length ? Math.max(...ids)+1 : 1;
+  S.customers.push({id:newId,name:S.newCustName.trim(),phone:(S.newCustPhone||'').trim(),stamps:0,totalRedeemed:0,joined:today(),lastSeen:today()});
+  S.newCustName=''; S.newCustPhone='';
+  showToast('Kunde tilføjet!');
+  saveAndRender();
+}
+
+// ─── DAGSMENU ────────────────────────────────────────────────────────────────
+function renderDagsmenu() {
+  const t = S.menuTab||0;
+  return `
+  <div class="module-header">
+    <div class="module-eyebrow">Modul 02</div>
+    <div class="module-title">Dagsmenu</div>
+    <div class="module-desc">Generer Instagram & Facebook-opslag automatisk med AI</div>
+  </div>
+  <div class="tabs">
+    ${['Generer opslag','Menukort','Instagram-preview'].map((l,i)=>`<button class="tab-btn ${t===i?'active':''}" onclick="S.menuTab=${i};renderPage();">${l}</button>`).join('')}
+  </div>
+  ${t===0?renderMenuGenerator():t===1?renderMenuCard():renderMenuPreview()}`;
+}
+
+function renderMenuGenerator() {
+  const inputs = S.menuInputs || ['','','','',''];
+  const descs = S.menuDescs || ['','','','',''];
+  const filled = inputs.filter(i=>i.trim()).length;
+  return `
+  <div class="grid-2">
+    <div>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Tast dagens retter ind — AI genererer tekst og billede automatisk.</p>
+      ${[0,1,2,3,4].map(i=>`
+      <div class="form-group">
+        <label class="form-label">Ret ${i+1}${i===0?' *':' (valgfri)'}</label>
+        <input class="form-input" id="mi_${i}" value="${inputs[i]||''}" oninput="S.menuInputs[${i}]=this.value;" placeholder="${['Avocadotoast','Laksesandwich','Flat white','Croissant','Tomatsoup'][i]}">
+        <input class="form-input" id="md_${i}" style="margin-top:5px;font-size:12px;" value="${descs[i]||''}" oninput="S.menuDescs[${i}]=this.value;" placeholder="Kort beskrivelse (valgfri)">
+      </div>`).join('')}
+      <button class="btn-primary" onclick="generateCaption()" style="width:100%;justify-content:center;margin-top:8px;" id="gen-btn">
+        <i class="ti ti-sparkles"></i> Generer Instagram-opslag med AI
+      </button>
+    </div>
+    <div>
+      <div class="card" style="background:var(--bg);">
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px;"><i class="ti ti-bulb" style="color:var(--accent);"></i> Tips</div>
+        <ul style="font-size:13px;color:var(--muted);line-height:2;padding-left:16px;">
+          <li>AI skriver på dansk med din tone-of-voice</li>
+          <li>Billedet genereres i 1080×1080 (Instagram-format)</li>
+          <li>Teksten er klar til at copy-paste</li>
+          <li>Tager ca. 5 sekunder</li>
+        </ul>
+      </div>
+      ${S.captionResult?`
+      <div class="card" style="margin-top:16px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.8px;">Genereret caption</div>
+        <p style="font-size:14px;line-height:1.75;white-space:pre-wrap;">${S.captionResult}</p>
+        <button class="btn btn-sm" style="margin-top:12px;" onclick="navigator.clipboard.writeText(S.captionResult);showToast('Kopieret!')">
+          <i class="ti ti-copy"></i> Kopiér
+        </button>
+      </div>`:''}
+    </div>
+  </div>`;
+}
+
+function restoreMenuInputs() {
+  // Inputs are rendered from state, nothing extra needed
+}
+
+async function generateCaption() {
+  const inputs = S.menuInputs || [];
+  const filled = inputs.filter(i=>i.trim());
+  if (!filled.length) { showToast('Tilføj mindst én ret','warn'); return; }
+  const btn = document.getElementById('gen-btn');
+  if (btn) { btn.innerHTML='<i class="ti ti-loader-2" style="animation:spin 1s linear infinite;"></i> Genererer...'; btn.disabled=true; }
+  const menuText = filled.map((name,i) => (S.menuDescs[i]||'').trim() ? `${name} (${S.menuDescs[i]})` : name).join(', ');
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:`Du er social media manager for "${S.cafe.name}". Skriv en kort, varm og indbydende Instagram/Facebook-tekst (maks 4 linjer) om dagens menu: ${menuText}. Brug 2-3 emojis naturligt. Afslut med 3-4 relevante hashtags på dansk. Skriv kun teksten, intet andet.`}]
+      })
+    });
+    const data = await res.json();
+    S.captionResult = data.content[0].text;
+    showToast('Caption genereret!');
+  } catch(e) {
+    S.captionResult = 'Noget gik galt — tjek forbindelsen og prøv igen.';
+    showToast('Fejl ved generering','err');
+  }
+  saveAndRender();
+}
+
+function renderMenuCard() {
+  const cats = [...new Set(S.menu.map(m=>m.cat))];
+  return `
+  <div style="max-width:600px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <p style="font-size:14px;color:var(--muted);">Administrér dine retter og priser</p>
+      <button class="btn-primary btn-sm" onclick="S.editMenuItem={id:null,name:'',desc:'',cat:'Frokost',price:0,active:true};renderPage();">
+        <i class="ti ti-plus"></i> Ny ret
+      </button>
+    </div>
+    ${S.editMenuItem?`
+    <div class="card" style="margin-bottom:16px;border-color:var(--accent);">
+      <div style="font-size:14px;font-weight:500;margin-bottom:14px;">${S.editMenuItem.id?'Redigér ret':'Ny ret'}</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Navn *</label><input class="form-input" value="${S.editMenuItem.name}" oninput="S.editMenuItem.name=this.value;" /></div>
+        <div class="form-group"><label class="form-label">Pris (kr.)</label><input class="form-input" type="number" value="${S.editMenuItem.price}" oninput="S.editMenuItem.price=parseInt(this.value)||0;" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">Beskrivelse</label><input class="form-input" value="${S.editMenuItem.desc}" oninput="S.editMenuItem.desc=this.value;" /></div>
+      <div class="form-group"><label class="form-label">Kategori</label>
+        <select class="form-input" onchange="S.editMenuItem.cat=this.value;">
+          ${['Morgenmad','Frokost','Kaffe','Bagværk','Snacks','Aftensmad'].map(c=>`<option${S.editMenuItem.cat===c?' selected':''}>${c}</option>`).join('')}
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm" onclick="S.editMenuItem=null;renderPage();">Annuller</button>
+        <button class="btn-primary btn-sm" onclick="saveMenuItem();">Gem ret</button>
+      </div>
+    </div>`:''}
+    ${cats.map(cat=>`
+    <div style="margin-bottom:20px;">
+      <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">${cat}</div>
+      ${S.menu.filter(m=>m.cat===cat).map(item=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <span style="font-size:14px;font-weight:500;${!item.active?'color:var(--light);text-decoration:line-through;':''}">${item.name}</span>
+          <div style="font-size:12px;color:var(--muted);">${item.desc} · ${item.price} kr.</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" onclick="toggleMenuItem(${item.id})">${item.active?'Skjul':'Vis'}</button>
+          <button class="btn btn-sm" onclick="S.editMenuItem={...S.menu.find(m=>m.id===${item.id})};renderPage();"><i class="ti ti-edit" style="font-size:13px;"></i></button>
+        </div>
+      </div>`).join('')}
+    </div>`).join('')}
+  </div>`;
+}
+
+function renderMenuPreview() {
+  return `
+  <div class="card" style="max-width:400px;text-align:center;">
+    <div style="font-size:14px;font-weight:500;margin-bottom:4px;">${S.cafe.name}</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">${fmtDate(today())}</div>
+    ${S.menu.filter(m=>m.active).slice(0,5).map((item,i)=>`
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);text-align:left;">
+      <div>
+        <div style="font-size:15px;font-weight:500;">${item.name}</div>
+        <div style="font-size:12px;color:var(--muted);">${item.desc}</div>
+      </div>
+      <div style="font-size:15px;font-weight:500;color:var(--accent);">${item.price} kr.</div>
+    </div>`).join('')}
+    <div style="margin-top:16px;font-size:12px;color:var(--light);">Lavet med LokalKit</div>
+  </div>`;
+}
+
+function saveMenuItem() {
+  const e = S.editMenuItem;
+  if (!e||!e.name.trim()) { showToast('Navn påkrævet','warn'); return; }
+  if (e.id) {
+    const idx = S.menu.findIndex(m=>m.id===e.id);
+    if (idx>=0) S.menu[idx]={...e};
+  } else {
+    const ids = S.menu.map(m=>m.id);
+    S.menu.push({...e, id:ids.length?Math.max(...ids)+1:1});
+  }
+  S.editMenuItem = null;
+  showToast('Ret gemt!');
+  saveAndRender();
+}
+
+function toggleMenuItem(id) {
+  const item = S.menu.find(m=>m.id===id);
+  if (item) { item.active=!item.active; saveAndRender(); }
+}
+
+// ─── RESERVATION ─────────────────────────────────────────────────────────────
+function renderReservation() {
+  const t = S.resTab||0;
+  return `
+  <div class="module-header">
+    <div class="module-eyebrow">Modul 04</div>
+    <div class="module-title">Bordsreservation</div>
+    <div class="module-desc">Ingen kommission per kuvert — fast månedspris</div>
+  </div>
+  <div class="tabs">
+    ${['I dag','Uge','Tilføj'].map((l,i)=>`<button class="tab-btn ${t===i?'active':''}" onclick="S.resTab=${i};renderPage();">${l}</button>`).join('')}
+  </div>
+  ${t===0?renderResToday():t===1?renderResWeek():renderResAdd()}`;
+}
+
+function renderResToday() {
+  const todayRes = S.reservations.filter(r=>r.date===today()&&r.status==='confirmed').sort((a,b)=>a.time.localeCompare(b.time));
+  return `
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+    <div style="font-size:14px;font-weight:500;">${fmtDate(today())}</div>
+    <span class="badge badge-green">${todayRes.length} reservation${todayRes.length!==1?'er':''}</span>
+  </div>
+  ${!todayRes.length?`<div class="empty"><i class="ti ti-calendar-off"></i><p>Ingen reservationer i dag</p></div>`:
+    todayRes.map(r=>`
+    <div class="card" style="margin-bottom:10px;border-left:3px solid var(--accent);">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+            <span style="font-size:20px;font-weight:600;color:var(--accent);">${r.time}</span>
+            <span class="badge badge-green">${r.guests} gæster</span>
+          </div>
+          <div style="font-size:15px;font-weight:500;">${r.name}</div>
+          ${r.phone?`<div style="font-size:13px;color:var(--muted);">${r.phone}</div>`:''}
+          ${r.note?`<div style="font-size:13px;color:var(--muted);margin-top:4px;font-style:italic;">"${r.note}"</div>`:''}
+        </div>
+        <button class="btn-danger btn-sm" onclick="cancelRes(${r.id})">Annuller</button>
+      </div>
+    </div>`).join('')}`;
+}
+
+function renderResWeek() {
+  const week = getWeekDays(S.calOffset||0);
+  const selDate = S.selectedResDate||today();
+  const selRes = S.reservations.filter(r=>r.date===selDate&&r.status==='confirmed').sort((a,b)=>a.time.localeCompare(b.time));
+  return `
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <button class="btn btn-sm" onclick="S.calOffset=(S.calOffset||0)-1;renderPage();"><i class="ti ti-chevron-left"></i></button>
+    <span style="font-size:14px;font-weight:500;">${(S.calOffset||0)===0?'Denne uge':(S.calOffset||0)===1?'Næste uge':'Uge '+((S.calOffset||0)>0?'+'+(S.calOffset||0):(S.calOffset||0))}</span>
+    <button class="btn btn-sm" onclick="S.calOffset=(S.calOffset||0)+1;renderPage();"><i class="ti ti-chevron-right"></i></button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:20px;">
+    ${week.map(dk=>{
+      const d = new Date(dk);
+      const res = S.reservations.filter(r=>r.date===dk&&r.status==='confirmed');
+      const isTdy = dk===today();
+      const isSel = dk===selDate;
+      return `<div onclick="S.selectedResDate='${dk}';renderPage();" style="cursor:pointer;border-radius:var(--radius);padding:8px 4px;text-align:center;background:${isSel?'var(--accent)':isTdy?'rgba(123,79,46,0.08)':'var(--surface)'};border:1px solid ${isSel?'var(--accent)':isTdy?'var(--accent)':'var(--border)'};">
+        <div style="font-size:10px;color:${isSel?'rgba(255,255,255,0.7)':'var(--muted)'};">${DAYS[d.getDay()].slice(0,3)}</div>
+        <div style="font-size:15px;font-weight:500;color:${isSel?'white':'var(--ink)'};">${d.getDate()}</div>
+        ${res.length?`<div style="width:5px;height:5px;border-radius:50%;background:${isSel?'rgba(255,255,255,0.6)':'var(--accent)'};margin:3px auto 0;"></div>`:`<div style="height:8px;"></div>`}
+      </div>`;
+    }).join('')}
+  </div>
+  <div style="font-size:14px;font-weight:500;margin-bottom:12px;">${fmtDate(selDate)} · ${selRes.length} reservation${selRes.length!==1?'er':''}</div>
+  ${!selRes.length?`<div class="empty" style="padding:20px;"><i class="ti ti-calendar-off"></i><p>Ingen reservationer</p></div>`:
+    selRes.map(r=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--radius);background:var(--surface2);margin-bottom:6px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:15px;font-weight:600;color:var(--accent);">${r.time}</span>
+        <span style="font-size:14px;">${r.name}</span>
+        <span class="badge badge-gray">${r.guests} gæster</span>
+      </div>
+      <button class="btn btn-sm" style="color:var(--red);border-color:var(--red-border);" onclick="cancelRes(${r.id})">×</button>
+    </div>`).join('')}`;
+}
+
+function renderResAdd() {
+  return `
+  <div style="max-width:420px;">
+    <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">Tilføj en reservation manuelt — f.eks. via telefon.</p>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Dato *</label><input class="form-input" type="date" value="${S.newResDate||today()}" onchange="S.newResDate=this.value;"></div>
+      <div class="form-group"><label class="form-label">Tidspunkt *</label><input class="form-input" type="time" value="${S.newResTime||'12:00'}" onchange="S.newResTime=this.value;"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Antal gæster</label>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="btn btn-sm" onclick="S.newResGuests=Math.max(1,(S.newResGuests||2)-1);renderPage();">−</button>
+        <span style="font-size:15px;font-weight:500;min-width:20px;text-align:center;">${S.newResGuests||2}</span>
+        <button class="btn btn-sm" onclick="S.newResGuests=Math.min(12,(S.newResGuests||2)+1);renderPage();">+</button>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Navn *</label><input class="form-input" value="${S.newResName||''}" oninput="S.newResName=this.value;" placeholder="Lars Møller"></div>
+    <div class="form-group"><label class="form-label">Telefon</label><input class="form-input" type="tel" value="${S.newResPhone||''}" oninput="S.newResPhone=this.value;" placeholder="12 34 56 78"></div>
+    <div class="form-group"><label class="form-label">Bemærkning</label><input class="form-input" value="${S.newResNote||''}" oninput="S.newResNote=this.value;" placeholder="Fødselsdag, allergi..."></div>
+    <button class="btn-primary" onclick="addReservation()"><i class="ti ti-calendar-plus"></i> Tilføj reservation</button>
+  </div>`;
+}
+
+function addReservation() {
+  if (!S.newResName||!S.newResName.trim()) { showToast('Navn påkrævet','warn'); return; }
+  const ids = S.reservations.map(r=>r.id);
+  S.reservations.push({
+    id: ids.length?Math.max(...ids)+1:1,
+    date: S.newResDate||today(),
+    time: S.newResTime||'12:00',
+    guests: S.newResGuests||2,
+    name: S.newResName.trim(),
+    phone: (S.newResPhone||'').trim(),
+    note: (S.newResNote||'').trim(),
+    status:'confirmed'
+  });
+  S.newResName=''; S.newResPhone=''; S.newResNote='';
+  showToast('Reservation tilføjet!');
+  saveAndRender();
+}
+
+function cancelRes(id) {
+  const r = S.reservations.find(r=>r.id===id);
+  if (r && confirm(`Annuller reservation for ${r.name}?`)) {
+    r.status='cancelled'; showToast('Reservation annulleret'); saveAndRender();
+  }
+}
+
+// ─── FEEDBACK ────────────────────────────────────────────────────────────────
+function renderFeedback() {
+  const t = S.fbTab||0;
+  const avg = S.feedback.length?(S.feedback.reduce((a,f)=>a+f.stars,0)/S.feedback.length).toFixed(1):'–';
+  const low = S.feedback.filter(f=>f.stars<3&&!f.responded);
+  return `
+  <div class="module-header">
+    <div class="module-eyebrow">Modul 05</div>
+    <div class="module-title">Anonym Feedback</div>
+    <div class="module-desc">100% anonym — ejeren ser aldrig hvem der har klaget</div>
+  </div>
+  <div class="tabs">
+    ${['Feedback'+(low.length>0?' ('+low.length+')':''),'Oversigt'].map((l,i)=>`<button class="tab-btn ${t===i?'active':''}" onclick="S.fbTab=${i};renderPage();">${l}</button>`).join('')}
+  </div>
+  ${t===0?renderFeedbackList():renderFeedbackStats(avg)}`;
+}
+
+function renderFeedbackList() {
+  if (!S.feedback.length) return `<div class="empty"><i class="ti ti-message-circle"></i><p>Ingen feedback endnu</p></div>`;
+  return S.feedback.map(f=>{
+    const isLow = f.stars<3;
+    return `
+    <div class="card" style="margin-bottom:10px;border-left:3px solid ${isLow?'var(--yellow)':f.stars===5?'var(--green)':'var(--border)'};">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:${f.comment?'10px':'0'};">
+        <div>
+          <div class="stars-display">${'★'.repeat(f.stars)}${'☆'.repeat(5-f.stars)}</div>
+          <div style="font-size:11px;color:var(--light);margin-top:2px;">${fmtTime(f.time)}</div>
+        </div>
+        ${f.responded?`<span class="badge badge-green">Kode sendt</span>`:isLow?`<span class="badge badge-yellow">Opfølgning mulig</span>`:''}
+      </div>
+      ${f.comment?`<div style="background:var(--bg);border-radius:var(--radius);padding:10px 12px;font-size:13px;color:var(--ink);border-left:2px solid ${isLow?'var(--yellow)':'var(--border)'};">"${f.comment}"</div>`:''}
+      ${isLow&&!f.responded?`
+      <div style="margin-top:12px;background:var(--surface2);border-radius:var(--radius);padding:12px;border:1px dashed var(--border2);">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Generer anonym rabatkode — kunden ser den på sin skærm. Du ved aldrig hvem det er.</div>
+        <button class="btn-accent btn-sm" onclick="generateFeedbackCode(${f.id})"><i class="ti ti-ticket"></i> Generer rabatkode</button>
+      </div>`:''}
+      ${f.responded&&f.code?`<div style="font-size:13px;color:var(--muted);margin-top:10px;">Kode <strong>${f.code}</strong> genereret — vises anonymt til kunden.</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderFeedbackStats(avg) {
+  const total = S.feedback.length;
+  const dist = [5,4,3,2,1].map(n=>({n,count:S.feedback.filter(f=>f.stars===n).length}));
+  return `
+  <div class="grid-2">
+    <div>
+      <div class="stats-grid" style="grid-template-columns:repeat(2,1fr);">
+        ${[['Svar',total,'ti-message'],['Gennemsnit',avg+' ★','ti-star'],['Under 3 ★',S.feedback.filter(f=>f.stars<3).length,'ti-alert-triangle'],['Koder sendt',S.feedback.filter(f=>f.responded).length,'ti-ticket']].map(([l,v,ic])=>`
+        <div class="stat-card" style="padding:14px 16px;">
+          <div class="stat-label"><i class="ti ${ic}" style="font-size:14px;"></i>${l}</div>
+          <div class="stat-val" style="font-size:28px;">${v}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:13px;font-weight:500;margin-bottom:14px;">Stjerne-fordeling</div>
+      ${dist.map(({n,count})=>`
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="font-size:12px;color:var(--muted);min-width:12px;">${n}</span>
+        <span style="font-size:12px;">★</span>
+        <div class="progress" style="flex:1;"><div class="progress-fill" style="width:${total?Math.round(count/total*100):0}%;"></div></div>
+        <span style="font-size:12px;color:var(--muted);min-width:20px;text-align:right;">${count}</span>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function generateFeedbackCode(id) {
+  const f = S.feedback.find(f=>f.id===id);
+  if (!f||f.responded) return;
+  const words = ['UNDSKYLD','KAFFE','HYGGE','VENLIG','FRISK','SMAG'];
+  f.code = words[Math.floor(Math.random()*words.length)]+(10+Math.floor(Math.random()*20));
+  f.responded = true;
+  showToast('Rabatkode genereret!');
+  saveAndRender();
+}
+
+// ─── TAKEAWAY ────────────────────────────────────────────────────────────────
+function renderTakeaway() {
+  const t = S.takeawayTab||0;
+  const newCount = S.orders.filter(o=>o.status==='new').length;
+  return `
+  <div class="module-header">
+    <div class="module-eyebrow">Modul 06</div>
+    <div class="module-title">Bestil & Afhent</div>
+    <div class="module-desc">Takeaway uden Wolt-kommission — du beholder hele omsætningen</div>
+  </div>
+  <div class="tabs">
+    ${[`Ordrer${newCount>0?' ('+newCount+')':''}','Statistik'].map((l,i)=>`<button class="tab-btn ${t===i?'active':''}" onclick="S.takeawayTab=${i};renderPage();">${l}</button>`).join('')}
+  </div>
+  ${t===0?renderOrders():renderOrderStats()}`;
+}
+
+function renderOrders() {
+  const active = S.orders.filter(o=>o.status!=='done');
+  const done = S.orders.filter(o=>o.status==='done');
+  const STATUS = {new:'Ny ordre',accepted:'Accepteret',ready:'Klar til afhentning',done:'Afhentet'};
+  const STATUS_BADGE = {new:'badge-blue',accepted:'badge-yellow',ready:'badge-green',done:'badge-gray'};
+  return `
+  ${!active.length?`<div class="empty"><i class="ti ti-shopping-bag"></i><p>Ingen aktive ordrer</p></div>`:
+    active.map(o=>`
+    <div class="card" style="margin-bottom:12px;border-left:3px solid ${o.status==='new'?'var(--blue)':o.status==='ready'?'var(--green)':'var(--border)'};">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:15px;font-weight:600;">#${o.id}</span>
+            <span class="badge ${STATUS_BADGE[o.status]}">${STATUS[o.status]}</span>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px;">${o.name}${o.phone?' · '+o.phone:''} · ${o.time}</div>
+        </div>
+        <div style="font-size:16px;font-weight:600;">${o.total} kr.</div>
+      </div>
+      <div style="background:var(--bg);border-radius:var(--radius);padding:10px 12px;margin-bottom:10px;">
+        ${o.items.map(i=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 0;"><span>${i.qty}× ${i.name}</span><span>${i.price*i.qty} kr.</span></div>`).join('')}
+        ${o.note?`<div style="font-size:12px;color:var(--muted);margin-top:6px;border-top:1px solid var(--border);padding-top:6px;font-style:italic;">"${o.note}"</div>`:''}
+      </div>
+      <div style="display:flex;gap:8px;">
+        ${o.status==='new'?`<button class="btn-accent" onclick="setOrderStatus(${o.id},'accepted')"><i class="ti ti-check"></i> Accepter</button><button class="btn-danger" onclick="setOrderStatus(${o.id},'done')">Afvis</button>`:''}
+        ${o.status==='accepted'?`<button class="btn-primary" style="background:var(--green);" onclick="setOrderStatus(${o.id},'ready')"><i class="ti ti-package"></i> Klar til afhentning</button>`:''}
+        ${o.status==='ready'?`<button class="btn-primary" onclick="setOrderStatus(${o.id},'done')"><i class="ti ti-check"></i> Markér afhentet</button>`:''}
+      </div>
+    </div>`).join('')}
+  ${done.length?`<div style="font-size:12px;color:var(--muted);margin:16px 0 8px;text-transform:uppercase;letter-spacing:0.8px;">Afhentet</div>${done.slice(0,6).map(o=>`
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
+    <span style="color:var(--muted);">#${o.id} · ${o.name} · ${o.time}</span>
+    <span style="font-weight:500;">${o.total} kr.</span>
+  </div>`).join('')}`:''}`;
+}
+
+function renderOrderStats() {
+  const done = S.orders.filter(o=>o.status==='done');
+  const total = done.reduce((a,o)=>a+o.total,0);
+  const wolt = Math.round(total*0.28);
+  return `
+  <div class="stats-grid">
+    ${[['Afhentet ordrer',done.length,'ti-shopping-bag'],['Omsætning',total+' kr.','ti-coin'],['Wolt ville taget',wolt+' kr.','ti-arrow-up'],['Du sparede',wolt+' kr.','ti-piggy-bank']].map(([l,v,ic])=>`
+    <div class="stat-card">
+      <div class="stat-label"><i class="ti ${ic}" style="font-size:14px;"></i>${l}</div>
+      <div class="stat-val" style="font-size:28px;">${v}</div>
+    </div>`).join('')}
+  </div>
+  <div class="card" style="margin-top:6px;background:rgba(123,79,46,0.06);border-color:rgba(123,79,46,0.2);">
+    <div style="font-size:14px;font-weight:500;margin-bottom:6px;color:var(--accent);">vs. Wolt (28% kommission)</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.7;">Wolt ville have taget <strong>${wolt} kr.</strong> af din omsætning. Med LokalKit betaler du kun en fast månedspris — du beholder resten.</div>
+  </div>`;
+}
+
+function setOrderStatus(id, status) {
+  const o = S.orders.find(o=>o.id===id);
+  if (o) { o.status=status; showToast(status==='ready'?'Kunden notificeret — klar til afhentning':'Status opdateret'); saveAndRender(); }
+}
+
+// ─── QR KODER ────────────────────────────────────────────────────────────────
+function renderQR() {
+  const modules = [
+    {id:'qr-stamp',label:'Stempelkort',desc:'Hæng op ved kassen — kunder scanner og opretter kort',url:'lokalkit.helgason.io/stempelkort'},
+    {id:'qr-takeaway',label:'Bestil & Afhent',desc:'Hæng op ved indgangen eller på bordet',url:'lokalkit.helgason.io/bestil'},
+    {id:'qr-res',label:'Bordsreservation',desc:'Del på hjemmeside, Facebook eller print',url:'lokalkit.helgason.io/reservation'},
+    {id:'qr-feedback',label:'Feedback',desc:'Placer på hvert bord — skann efter besøg',url:'lokalkit.helgason.io/feedback'},
+  ];
+  return `
+  <div class="module-header">
+    <div class="module-eyebrow">QR-koder</div>
+    <div class="module-title">Print & Del</div>
+    <div class="module-desc">Én QR-kode per modul — kunder scanner og bruger direkte i browseren</div>
+  </div>
+  <div class="grid-2">
+    ${modules.map(m=>`
+    <div class="card" style="text-align:center;">
+      <div style="font-size:15px;font-weight:500;margin-bottom:4px;">${m.label}</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">${m.desc}</div>
+      <div id="${m.id}" style="display:inline-block;padding:8px;background:white;border-radius:var(--radius);border:1px solid var(--border);"></div>
+      <div style="font-size:11px;color:var(--light);margin:8px 0;">${m.url}</div>
+      <button class="btn btn-sm" onclick="showToast('Åbn i browser for at printe QR-koden')">
+        <i class="ti ti-printer"></i> Print
+      </button>
+    </div>`).join('')}
+  </div>`;
+}
+
+function generateQRCodes() {
+  const color = S.cafe.color||'#7B4F2E';
+  const modules = [
+    {id:'qr-stamp',url:'https://lokalkit.helgason.io/stempelkort'},
+    {id:'qr-takeaway',url:'https://lokalkit.helgason.io/bestil'},
+    {id:'qr-res',url:'https://lokalkit.helgason.io/reservation'},
+    {id:'qr-feedback',url:'https://lokalkit.helgason.io/feedback'},
+  ];
+  setTimeout(()=>{
+    modules.forEach(m=>{
+      const el = document.getElementById(m.id);
+      if (el && window.QRCode) {
+        el.innerHTML='';
+        new QRCode(el,{text:m.url,width:120,height:120,colorDark:color,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      }
+    });
+  },150);
+}
+
+// ─── SETTINGS ────────────────────────────────────────────────────────────────
+function renderSettings() {
+  const t = S.settingsTab||0;
+  return `
+  <div class="module-header">
+    <div class="module-eyebrow">Administration</div>
+    <div class="module-title">Indstillinger</div>
+  </div>
+  <div class="tabs" style="max-width:500px;">
+    ${['Café','Åbningstider','Konto'].map((l,i)=>`<button class="tab-btn ${t===i?'active':''}" onclick="S.settingsTab=${i};renderPage();">${l}</button>`).join('')}
+  </div>
+  <div style="max-width:500px;">
+    ${t===0?renderSettingsCafe():t===1?renderSettingsHours():renderSettingsAccount()}
+  </div>`;
+}
+
+function renderSettingsCafe() {
+  return `
+  <div class="form-group"><label class="form-label">Café-navn</label><input class="form-input" value="${S.cafe.name}" oninput="S.cafe.name=this.value;"></div>
+  <div class="form-group"><label class="form-label">Ejer-navn</label><input class="form-input" value="${S.cafe.owner||''}" oninput="S.cafe.owner=this.value;"></div>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" value="${S.cafe.email||''}" oninput="S.cafe.email=this.value;"></div>
+  <div class="form-group"><label class="form-label">Adresse</label><input class="form-input" value="${S.cafe.address||''}" oninput="S.cafe.address=this.value;"></div>
+  <div class="form-group">
+    <label class="form-label">Brand-farve</label>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <input type="color" class="form-input" style="height:40px;padding:4px;width:60px;" value="${S.cafe.color||'#7B4F2E'}" oninput="S.cafe.color=this.value;">
+      <span style="font-size:13px;color:var(--muted);">${S.cafe.color||'#7B4F2E'}</span>
+    </div>
+  </div>
+  <button class="btn-primary" onclick="saveAndToast('Indstillinger gemt!')"><i class="ti ti-device-floppy"></i> Gem</button>`;
+}
+
+function renderSettingsHours() {
+  const DNAMES=['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'];
+  return `
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">Åbner</label><input class="form-input" type="time" value="${(S.hours||{}).open||'08:00'}" onchange="S.hours=S.hours||{};S.hours.open=this.value;"></div>
+    <div class="form-group"><label class="form-label">Lukker</label><input class="form-input" type="time" value="${(S.hours||{}).close||'18:00'}" onchange="S.hours=S.hours||{};S.hours.close=this.value;"></div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Lukkede dage</label>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      ${DNAMES.map((d,i)=>`<button onclick="(S.hours=S.hours||{closed:[]}).closed=S.hours.closed||[];S.hours.closed.includes(${i})?S.hours.closed=S.hours.closed.filter(x=>x!==${i}):S.hours.closed.push(${i});renderPage();" style="padding:7px 12px;border-radius:var(--radius);border:1px solid ${(S.hours&&S.hours.closed&&S.hours.closed.includes(i))?'var(--accent)':'var(--border)'};background:${(S.hours&&S.hours.closed&&S.hours.closed.includes(i))?'rgba(123,79,46,0.1)':'transparent'};cursor:pointer;font-size:13px;font-family:Outfit,sans-serif;">${d.slice(0,3)}</button>`).join('')}
+    </div>
+  </div>
+  <button class="btn-primary" onclick="saveAndToast('Åbningstider gemt!')"><i class="ti ti-device-floppy"></i> Gem</button>`;
+}
+
+function renderSettingsAccount() {
+  return `
+  <div class="card" style="background:var(--bg);margin-bottom:16px;">
+    <div style="font-size:13px;font-weight:500;margin-bottom:4px;">Abonnement</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <span class="badge badge-green" style="margin-bottom:6px;">Pro plan · Aktiv</span>
+        <div style="font-size:13px;color:var(--muted);">249 kr./md. · Alle 5 moduler inkluderet</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="background:var(--bg);margin-bottom:16px;">
+    <div style="font-size:13px;font-weight:500;margin-bottom:8px;">Eksportér data</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Download alle dine kundedata og ordrer som CSV.</div>
+    <button class="btn btn-sm" onclick="exportData()"><i class="ti ti-download"></i> Download CSV</button>
+  </div>
+  <div class="card" style="background:var(--red-bg);border-color:var(--red-border);">
+    <div style="font-size:13px;font-weight:500;color:var(--red);margin-bottom:4px;">Nulstil alle data</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Sletter alle kunder, ordrer og reservationer permanent.</div>
+    <button class="btn-danger btn-sm" onclick="if(confirm('Er du sikker? Dette kan ikke fortrydes.')){localStorage.removeItem('${KEY}');S=defaultState();saveAndRender();showToast('Data nulstillet');}">Nulstil</button>
+  </div>`;
+}
+
+function exportData() {
+  const csv = ['Navn,Telefon,Stempler,Indløsninger,Tilmeldt,Sidst set'].concat(
+    S.customers.map(c=>`${c.name},${c.phone},${c.stamps},${c.totalRedeemed},${c.joined},${c.lastSeen}`)
+  ).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'lokalkit-kunder.csv';
+  a.click();
+  showToast('CSV downloadet!');
+}
+
+// ─── UTILS ───────────────────────────────────────────────────────────────────
+function saveAndRender() { saveState(); renderPage(); }
+function saveAndToast(msg) { saveState(); showToast(msg); renderPage(); }
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+if (window.innerWidth <= 768) {
+  document.getElementById('menu-btn').style.display='flex';
+}
+navigate(currentPage);
+</script>
+</body>
+</html>
